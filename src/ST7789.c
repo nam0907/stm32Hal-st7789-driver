@@ -173,10 +173,10 @@ void ST7789_INIT(ST7789_Typedef *ST7789, SPI_HandleTypeDef *SPI_Port)
 	
 	ST7789->SPI_Port=SPI_Port;
 	
-	ST7789->CS_Port=GPIOA;
-	ST7789->CS_PIN=GPIO_PIN_4;
-	ST7789->DC_Port=GPIOA;
-	ST7789->DC_PIN=GPIO_PIN_6;
+	ST7789->CS_Port=GPIOB;
+	ST7789->CS_PIN=GPIO_PIN_12;
+	ST7789->DC_Port=GPIOB;
+	ST7789->DC_PIN=GPIO_PIN_14;
 	
 	HAL_SPI_Abort(ST7789->SPI_Port);
 	HAL_SPI_DeInit(ST7789->SPI_Port);
@@ -260,8 +260,10 @@ void ST7789_SET_WINDOW(ST7789_Typedef *ST7789,int16_t x, int16_t y, int16_t w, i
 	+ PARA OUT: None
 ------------------------------------------------------------------------------------------------*/
 
-void ST7789_SET_PX(ST7789_Typedef *ST7789,int16_t x, int16_t y, uint32_t color)
+void ST7789_SET_PX(void *ctx,int16_t x, int16_t y, uint32_t color)
 {
+	
+	ST7789_Typedef *ST7789=(ST7789_Typedef *)ctx;
 	
 	if(x >= ST7789->width || y >= ST7789->height) return;
 
@@ -295,8 +297,10 @@ void ST7789_SET_PX(ST7789_Typedef *ST7789,int16_t x, int16_t y, uint32_t color)
 	+ PARA OUT: None
 ------------------------------------------------------------------------------------------------*/
 
-void ST7789_CLEAR(ST7789_Typedef *ST7789)
+void ST7789_CLEAR(void *ctx)
 {
+	ST7789_Typedef *ST7789=(ST7789_Typedef *)ctx;
+	
 	uint8_t data[]={0x00,0x00};
 	ST7789_SET_WINDOW(ST7789,0,0,ST7789->width,ST7789->height);
 	for(int16_t x=0;x<ST7789->width;x++)
@@ -308,28 +312,16 @@ void ST7789_CLEAR(ST7789_Typedef *ST7789)
 	}
 }
 
-//void lcd_set_px(void *ctx, int16_t x, int16_t y, uint32_t color)
-//{
-//	ST7789_Typedef *ST7789=(ST7789_Typedef *) ctx;
-//	ST7789_SET_PX(ST7789,x,y,color);
-//}
-
-//void lcd_clear(void *ctx)
-//{
-//	ST7789_Typedef *ST7789=(ST7789_Typedef *) ctx;
-//	ST7789_CLEAR(ST7789);
-//}
-
-//void lcd_clear_window(void *ctx,int16_t x, int16_t y, int16_t w, int16_t h)
-//{
-//	uint8_t data[]={0x00,0x00};
-//	ST7789_Typedef *ST7789=(ST7789_Typedef *) ctx;
-//	ST7789_SET_WINDOW(ST7789,x,y,w,h);
-//	for(int x=0;x<w;x++)
-//	{
-//		for(int y=0;y<h;y++)
-//		{
-//			ST7789_WRITE_DATA(ST7789,data,2);
-//		}
-//	}
-//}
+void ST7789_CLEAR_WINDOW(void *ctx,int16_t x, int16_t y, int16_t w, int16_t h)
+{
+	uint8_t data[]={0x00,0x00};
+	ST7789_Typedef *ST7789=(ST7789_Typedef *) ctx;
+	ST7789_SET_WINDOW(ST7789,x,y,w,h);
+	for(int x=0;x<w;x++)
+	{
+		for(int y=0;y<h;y++)
+		{
+			ST7789_WRITE_DATA(ST7789,data,2);
+		}
+	}
+}

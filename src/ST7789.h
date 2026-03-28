@@ -76,30 +76,22 @@
 #define ST7789_ROTATION_180_DEGREE									2
 #define ST7789_ROTATION_270_DEGREE									3
 
-//typedef struct
-//{
-//	SPI_HandleTypeDef *SPI_Port;
-//	GPIO_TypeDef *CS_Port;
-//	uint16_t CS_Pin;
-//}SPIHandle_Typedef;
 
 typedef struct
 {
-//	SPIHandle_Typedef SPIHandle;
 	uint16_t width,height;
 	SPI_HandleTypeDef *SPI_Port;
 	GPIO_TypeDef *CS_Port;
 	uint16_t CS_PIN;
 	GPIO_TypeDef *DC_Port;
 	uint16_t DC_PIN;
-//	uint8_t dataRx[ST7789_LEN_RX];
-//	uint8_t dataTx[ST7789_LEN_TX];
 }ST7789_Typedef;
 
 void ST7789_ROTATION(ST7789_Typedef *ST7789, uint8_t rotate);
 void ST7789_INIT(ST7789_Typedef *ST7789, SPI_HandleTypeDef *SPI_Port);
-void ST7789_CLEAR(ST7789_Typedef *ST7789);
 void ST7789_SET_WINDOW(ST7789_Typedef *ST7789,int16_t x, int16_t y, int16_t w, int16_t h);
-void ST7789_SET_PX(ST7789_Typedef *ST7789,int16_t x, int16_t y, uint32_t color);
+void ST7789_CLEAR(void *ctx);
+void ST7789_SET_PX(void *ctx,int16_t x, int16_t y, uint32_t color);
+void ST7789_CLEAR_WINDOW(void *ctx,int16_t x, int16_t y, int16_t w, int16_t h);
 
 #endif
